@@ -4,59 +4,59 @@
   "built": "2026-12-26",
   "packs": {
     "dach": {
-      "products": 329771,
-      "bytes": 9475795,
-      "unpackedBytes": 22474752
+      "products": 530283,
+      "bytes": 13899409,
+      "unpackedBytes": 32694272
     },
     "uk": {
-      "products": 154468,
-      "bytes": 4682987,
-      "unpackedBytes": 11563008
+      "products": 186096,
+      "bytes": 5546475,
+      "unpackedBytes": 13389824
     },
     "fr": {
-      "products": 901681,
-      "bytes": 24093287,
-      "unpackedBytes": 62496768
+      "products": 1168083,
+      "bytes": 30175520,
+      "unpackedBytes": 77008896
     },
     "es": {
-      "products": 248190,
-      "bytes": 6352333,
-      "unpackedBytes": 16752640
+      "products": 328390,
+      "bytes": 8139786,
+      "unpackedBytes": 20938752
     },
     "europe": {
-      "products": 2171071,
-      "bytes": 58879446,
-      "unpackedBytes": 149798912
+      "products": 2948061,
+      "bytes": 76470524,
+      "unpackedBytes": 191483904
     },
     "us": {
-      "products": 813065,
-      "bytes": 22888293,
-      "unpackedBytes": 63148032
+      "products": 961284,
+      "bytes": 27047399,
+      "unpackedBytes": 72544256
     },
     "ca": {
-      "products": 113895,
-      "bytes": 3263373,
-      "unpackedBytes": 8241152
+      "products": 129001,
+      "bytes": 3669797,
+      "unpackedBytes": 9125888
     },
     "latam": {
-      "products": 73000,
-      "bytes": 2239155,
-      "unpackedBytes": 5296128
+      "products": 112526,
+      "bytes": 3180348,
+      "unpackedBytes": 7413760
     },
     "asia": {
-      "products": 90995,
-      "bytes": 3175550,
-      "unpackedBytes": 7491584
+      "products": 140793,
+      "bytes": 4358168,
+      "unpackedBytes": 10182656
     },
     "oceania": {
-      "products": 81619,
-      "bytes": 2561607,
-      "unpackedBytes": 6369280
+      "products": 102651,
+      "bytes": 3123997,
+      "unpackedBytes": 7684096
     },
     "mea": {
-      "products": 59678,
-      "bytes": 1815491,
-      "unpackedBytes": 4149248
+      "products": 114188,
+      "bytes": 3006320,
+      "unpackedBytes": 6787072
     }
   }
 }
