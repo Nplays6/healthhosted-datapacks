@@ -45,3 +45,11 @@ jobs:
           gh release view packs >/dev/null 2>&1 || gh release create packs --title "Food data packs" \
             --notes "Built automatically from Open Food Facts (ODbL 1.0). See README."
           gh release upload packs out/*.db.gz out/index.json --clobber
+      - name: Record the build in the repository
+        # A monthly commit also keeps GitHub from disabling the schedule after 60 quiet days.
+        run: |
+          cp out/index.json index.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git diff --cached --quiet || { git commit -m "Packs built $(date -u +%F)"; git push; }
