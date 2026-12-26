@@ -1,6 +1,6 @@
 # Healthhosted food data packs
 
-Offline food packs for the Healthhosted app: product name, brand, barcode, energy, protein, carbohydrates and fat (per 100 g / 100 ml).
+Offline food packs for the Healthhosted app: product name, brand, barcode, energy, protein, carbohydrates, fat (per 100 g / 100 ml) and Nutri-Score.
 
 | File | Region |
 |---|---|
@@ -17,7 +17,9 @@ Offline food packs for the Healthhosted app: product name, brand, barcode, energ
 | `food_mea.db.gz` | Middle East and Africa |
 
 Product counts and file sizes are in `index.json`. Each file is a gzip-compressed SQLite database with one table `products`.
-Products with missing or implausible values are left out.
+Missing or implausible values are empty (NULL). The packs are rebuilt automatically once a month.
+
+Download: `https://github.com/Nplays6/healthhosted-datapacks/releases/download/packs/food_<region>.db.gz`
 
 ## Source and license
 

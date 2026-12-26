@@ -68,7 +68,7 @@ def main(out):
     header = next(reader)
     col = {name: header.index(name) for name in (
         "code", "product_name", "brands", "countries_tags",
-        "energy-kcal_100g", "proteins_100g", "carbohydrates_100g", "fat_100g")}
+        "energy-kcal_100g", "proteins_100g", "carbohydrates_100g", "fat_100g", "nutriscore_grade")}
     dbs = {}
     for pack in PACKS:
         path = os.path.join(out, f"food_{pack}.db")
@@ -78,7 +78,7 @@ def main(out):
         db.execute("PRAGMA journal_mode=OFF")
         db.execute("PRAGMA synchronous=OFF")
         db.execute("CREATE TABLE products (barcode TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT, "
-                   "kcal REAL NOT NULL, protein REAL NOT NULL, carbs REAL NOT NULL, fat REAL NOT NULL) WITHOUT ROWID")
+                   "kcal REAL, protein REAL, carbs REAL, fat REAL, nutriscore TEXT) WITHOUT ROWID")
         dbs[pack] = db
     wanted = {pack: {"en:" + c for c in countries} for pack, countries in PACKS.items()}
     read = 0
@@ -96,13 +96,15 @@ def main(out):
             continue
         kcal = number(row[col["energy-kcal_100g"]], 900)
         macros = [number(row[col[k]], 100) for k in ("proteins_100g", "carbohydrates_100g", "fat_100g")]
-        # Missing or impossible values are left out instead of being shown as zero.
-        if kcal is None or None in macros or sum(macros) > 105:
-            continue
+        # Missing or impossible values stay empty (NULL), they are never shown as zero.
+        if None not in macros and sum(macros) > 105:
+            macros = [None, None, None]
+        grade = row[col["nutriscore_grade"]].strip().lower()
+        grade = grade if grade in ("a", "b", "c", "d", "e") else None
         brand = clean(row[col["brands"]].split(",")[0], 60) or None
         for pack in packs:
-            dbs[pack].execute("INSERT OR IGNORE INTO products VALUES (?,?,?,?,?,?,?)",
-                              (code, name, brand, kcal, *macros))
+            dbs[pack].execute("INSERT OR IGNORE INTO products VALUES (?,?,?,?,?,?,?,?)",
+                              (code, name, brand, kcal, *macros, grade))
     index = {"source": "Open Food Facts", "license": "ODbL 1.0", "built": date.today().isoformat(), "packs": {}}
     for pack, db in dbs.items():
         count = db.execute("SELECT COUNT(*) FROM products").fetchone()[0]

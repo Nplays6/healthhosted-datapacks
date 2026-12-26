@@ -1,0 +1,47 @@
+name: Build food packs
+
+on:
+  schedule:
+    - cron: "37 3 3 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tool/**
+      - .github/workflows/build-packs.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-packs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build packs from Open Food Facts
+        run: |
+          set -o pipefail
+          mkdir out
+          curl -fsSL https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz \
+            | gunzip | python3 tool/build_packs.py out
+      - name: Check size of the result
+        run: |
+          python3 - <<'PY'
+          import json
+          packs = json.load(open("out/index.json"))["packs"]
+          # A truncated or changed export must not replace good packs.
+          assert packs["dach"]["products"] > 200000, packs["dach"]
+          assert packs["europe"]["products"] > 1500000, packs["europe"]
+          PY
+      - name: Publish as release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view packs >/dev/null 2>&1 || gh release create packs --title "Food data packs" \
+            --notes "Built automatically from Open Food Facts (ODbL 1.0). See README."
+          gh release upload packs out/*.db.gz out/index.json --clobber
